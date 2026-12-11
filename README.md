@@ -1,6 +1,6 @@
 # FridgeChef 🧑‍🍳
 
-**CAI2300C Intro to NLP · Module 4 · Valerie Martinez**
+**Valerie Martinez**
 
 Type what's in your fridge in plain English ("half an onion, eggs, leftover rice") and FridgeChef pulls out the ingredients with NLP and suggests recipes you can make tonight.
 
