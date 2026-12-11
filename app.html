@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FridgeChef App · Find dinner in your fridge</title>
+  <meta name="description" content="Type what's in your fridge. FridgeChef uses NLP to pull out your ingredients and suggest recipes.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .app-wrap { padding: 2.5rem 0 4rem; }
+    .input-card textarea { width: 100%; min-height: 120px; border: 2px solid var(--line); border-radius: .8rem; padding: 1rem;
+      font: 1.05rem/1.5 var(--sans); background: var(--bg); color: var(--text); resize: vertical; }
+    .input-card textarea:focus { border-color: var(--basil); outline: none; box-shadow: 0 0 0 4px rgba(63,165,104,.2); }
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 1rem; }
+    .chip { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 999px; padding: .4rem .9rem; font: .85rem var(--sans); cursor: pointer; min-height: 36px; }
+    .chip:hover { border-color: var(--basil); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+    .highlight-box { font-size: 1.15rem; line-height: 2.1; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--line); }
+    th { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+    .legend { display: flex; flex-wrap: wrap; gap: .4rem; font-size: .8rem; margin-top: .75rem; }
+    .recipes { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+    .recipe h3 { font-size: 1.35rem; margin-bottom: .25rem; }
+    .bar { height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; margin: .5rem 0 .25rem; }
+    .bar span { display: block; height: 100%; background: var(--gradient); border-radius: 999px; transition: width .6s; }
+    .pill { display: inline-block; font-size: .8rem; padding: .1rem .55rem; border-radius: 999px; margin: .15rem .1rem; }
+    .have { background: rgba(63,165,104,.18); }
+    .miss { background: rgba(214,69,69,.15); }
+    .recipe ol { padding-left: 1.2rem; margin: .5rem 0 0; font-size: .92rem; }
+    .recipe details { padding: 0; border: 0; background: none; margin: .75rem 0 0; }
+    .empty { text-align: center; padding: 2.5rem 1rem; color: var(--muted); }
+    .how ol { padding-left: 1.2rem; } .how li { margin-bottom: .4rem; }
+    .stat { font-size: .85rem; color: var(--muted); }
+  </style>
+  <script src="js/common.js"></script>
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="FridgeChef home">
+        <img src="favicon.svg" alt="" width="34" height="34"> FridgeChef
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#how">How the NLP works</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container app-wrap">
+    <p class="caption">FridgeChef · ingredient extraction with NLP</p>
+    <h1>What's in your <span class="gradient-text">fridge</span>?</h1>
+    <p class="muted" style="max-width:40rem">Type it however you'd text a friend. FridgeChef reads your sentence, finds the ingredients (named entity recognition), and ranks recipes by how much you already have.</p>
+
+    <div class="card input-card">
+      <label for="fridgeText" class="caption">Your fridge, in your words</label>
+      <textarea id="fridgeText" placeholder="e.g. half an onion, 3 eggs, leftover rice, some spinach that's about to go bad"></textarea>
+      <div class="chips" aria-label="Examples">
+        <button class="chip" data-ex="half an onion, 3 eggs, leftover rice, some spinach that's about to go bad, a carrot">🍳 Leftover rice night</button>
+        <button class="chip" data-ex="2 cans of black beans, shredded cheddar, a bag of tortillas and some salsa">🌮 Taco-ish</button>
+        <button class="chip" data-ex="chiken breasts, brocoli, soy sauce and like 2 cups of white rice from last night">🥦 Typos on purpose</button>
+        <button class="chip" data-ex="some bread, peanut butter, 2 overripe bananas, a few eggs and a little milk">🥞 Breakfast stuff</button>
+        <button class="chip" data-ex="a box of penne, a jar of marinara, garlic, frozen spinach and some parmesan">🍝 Pasta night</button>
+      </div>
+      <button class="btn btn-primary" id="findBtn">Find my dinner →</button>
+      <span class="stat" id="liveStatus" aria-live="polite" style="margin-left:.75rem"></span>
+    </div>
+
+    <div id="results" hidden>
+      <div class="grid-2">
+        <div class="card">
+          <p class="caption">1 · What FridgeChef understood</p>
+          <div class="highlight-box" id="highlighted"></div>
+          <div class="legend">
+            <span class="ent ent-INGREDIENT">ingredient</span>
+            <span class="ent ent-QUANTITY">quantity</span>
+            <span class="ent ent-UNIT">unit</span>
+            <span class="ent ent-MODIFIER">modifier</span>
+          </div>
+        </div>
+        <div class="card">
+          <p class="caption">2 · Extracted entities</p>
+          <table>
+            <thead><tr><th>Text</th><th>Label</th><th>Normalized</th></tr></thead>
+            <tbody id="entTable"></tbody>
+          </table>
+          <p class="stat" style="margin-top:.75rem">* = matched with typo correction (edit distance)</p>
+        </div>
+      </div>
+
+      <h2 style="margin-top:2.5rem">3 · You can cook…</h2>
+      <div class="recipes" id="recipeList"></div>
+    </div>
+
+    <div class="empty" id="emptyState">🥕 Tell me what's in your fridge and I'll find you something to cook.</div>
+
+    <section class="how" id="how" style="padding-top:3rem">
+      <div class="card">
+        <h2>How the NLP works</h2>
+        <p class="muted">Everything runs in your browser with plain JavaScript. No API key, and your text never leaves your device.</p>
+        <ol>
+          <li><strong>Tokenization:</strong> the sentence is split into words and numbers, keeping each word's position so it can be highlighted.</li>
+          <li><strong>Normalization &amp; lemmatization:</strong> words are lowercased and plurals are reduced to their base form ("eggs" → "egg", "tomatoes" → "tomato").</li>
+          <li><strong>Named entity recognition (gazetteer):</strong> a dictionary of about 200 food names and synonyms is matched using <em>longest match first</em>, so "soy sauce" and "black beans" are found as one entity, and synonyms map to one ingredient ("cheddar" → cheese, "spaghetti" → pasta).</li>
+          <li><strong>Typo correction:</strong> unknown words are compared to the dictionary with Levenshtein edit distance, so "brocoli" still becomes broccoli.</li>
+          <li><strong>Rule-based tags:</strong> numbers and words like "half" or "some" are QUANTITY, "can" or "bag" are UNIT, and "leftover" or "about to go bad" are MODIFIER.</li>
+          <li><strong>Recipe matching:</strong> each recipe gets a score = ingredients you have ÷ ingredients it needs (salt, pepper, oil and water are assumed). Recipes are ranked by that score.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="container">
+      <span>🧑‍🍳 FridgeChef · Cook what you've got.</span>
+      <span>Built by Valerie Martinez for CAI2300C Intro to NLP</span>
+    </div>
+  </footer>
+
+  <script src="js/nlp.js"></script>
+  <script src="js/recipes.js"></script>
+  <script>
+    const input = document.getElementById("fridgeText");
+    const results = document.getElementById("results");
+    const empty = document.getElementById("emptyState");
+    const status = document.getElementById("liveStatus");
+
+    function run() {
+      const text = input.value.trim();
+      if (!text) { results.hidden = true; empty.hidden = false; status.textContent = ""; return; }
+      const { entities, ingredients } = FridgeNLP.extractEntities(text);
+      document.getElementById("highlighted").innerHTML = renderHighlights(text, entities);
+      document.getElementById("entTable").innerHTML = entities.map(e =>
+        `<tr><td>${escapeHtml(e.text)}${e.fuzzy ? " *" : ""}</td><td><span class="ent ent-${e.label}">${e.label}</span></td><td>${e.label === "INGREDIENT" ? escapeHtml(e.norm) : "—"}</td></tr>`
+      ).join("") || `<tr><td colspan="3" class="muted">No entities found.</td></tr>`;
+
+      const matches = FridgeNLP.matchRecipes(ingredients, window.RECIPES).slice(0, 9);
+      status.textContent = `${ingredients.length} ingredient${ingredients.length === 1 ? "" : "s"} found · ${matches.length} recipe${matches.length === 1 ? "" : "s"}`;
+      document.getElementById("recipeList").innerHTML = matches.length ? matches.map(r => {
+        const pct = Math.round(r.score * 100);
+        return `<article class="card recipe">
+          <div style="font-size:2rem">${r.emoji}</div>
+          <h3>${r.name}</h3>
+          <div class="stat">⏱ ${r.time} min · ${pct}% match</div>
+          <div class="bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
+          <div><strong style="font-size:.85rem">You have:</strong> ${[...r.youHave, ...r.optionalHave].map(x => `<span class="pill have">✓ ${x}</span>`).join("")}</div>
+          ${r.missing.length ? `<div><strong style="font-size:.85rem">Missing:</strong> ${r.missing.map(x => `<span class="pill miss">${x}</span>`).join("")}</div>` : `<div class="pill have" style="margin-top:.3rem">🎉 You have everything!</div>`}
+          <details><summary>Steps</summary><ol>${r.steps.map(s => `<li>${s}</li>`).join("")}</ol></details>
+        </article>`;
+      }).join("") : `<div class="empty">I found ${ingredients.length ? escapeHtml(ingredients.join(", ")) : "no ingredients"}, but no recipes match yet. Try adding a few more things.</div>`;
+
+      results.hidden = false; empty.hidden = true;
+    }
+
+    document.getElementById("findBtn").addEventListener("click", run);
+    input.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) run(); });
+    document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => { input.value = c.dataset.ex; run(); }));
+
+    // Landing page demo sends text as ?q=...
+    const q = new URLSearchParams(location.search).get("q");
+    if (q) { input.value = q; run(); }
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FridgeChef · Your fridge already has dinner in it</title>
+  <meta name="description" content="Type what's in your fridge like you'd text a friend. FridgeChef finds your ingredients and shows you meals you can make tonight.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+</head>
+<body>
+  <div class="banner" id="banner">🍳 Free for students. No sign-up, no credit card. Just type and cook.
+    <button id="closeBanner" aria-label="Dismiss banner">×</button>
+  </div>
+
+  <nav class="nav" aria-label="Main">
+    <div class="container">
+      <a class="logo" href="#top" aria-label="FridgeChef home"><img src="favicon.svg" alt="" width="34" height="34"> FridgeChef</a>
+      <ul class="nav-links">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+        <a class="btn btn-primary" href="app.html">Try it free</a>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="blob" style="width:420px;height:420px;background:var(--tomato);top:-120px;right:-80px"></div>
+      <div class="blob" style="width:360px;height:360px;background:var(--basil);bottom:-140px;left:-100px"></div>
+      <div class="container hero-grid">
+        <div>
+          <p class="caption">For everyone who's ever said "there's nothing to eat"</p>
+          <h1>Your fridge already has <span class="gradient-text">dinner</span> in it.</h1>
+          <p class="sub">Type what's in your fridge like you'd text a friend. FridgeChef reads it, finds your ingredients, and shows you meals you can make tonight.</p>
+          <a class="btn btn-primary" href="app.html">Find my dinner now →</a>
+          <p class="micro">Free · No account · Works on your phone</p>
+        </div>
+        <div class="phone" aria-hidden="true">
+          <div class="phone-screen">
+            <p class="caption" style="margin-bottom:.5rem">What's in your fridge?</p>
+            <div class="phone-input"><span id="typed"></span><span class="cursor"></span></div>
+            <div id="heroTags" style="margin:1rem 0;line-height:2.2;font-size:.9rem"></div>
+            <div class="card" id="heroCard" style="padding:1rem;opacity:0;transition:opacity .5s">
+              <div style="font-size:1.6rem">🍳</div>
+              <strong>Veggie Fried Rice</strong>
+              <div class="muted" style="font-size:.8rem">⏱ 15 min · 75% match</div>
+              <div style="height:8px;background:var(--line);border-radius:9px;margin-top:.4rem"><div style="width:75%;height:100%;background:var(--gradient);border-radius:9px"></div></div>
+              <div class="muted" style="font-size:.8rem;margin-top:.4rem">Missing: soy sauce</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="alt reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2>Open fridge. Stare. Close fridge. Order takeout.</h2>
+          <p class="muted">You bought spinach to eat healthier. It's turning to soup in the crisper. You've got half an onion, three eggs and Saturday's rice, but every recipe online wants 14 things you don't have. So you order delivery again, and on Sunday you throw the food away. Sound familiar?</p>
+        </div>
+        <div class="cards-3">
+          <div class="card"><div class="icon">💸</div><h3>$200+ a month on delivery</h3><p class="muted">The fees add up faster than your paycheck.</p></div>
+          <div class="card"><div class="icon">🗑️</div><h3>Food in the trash</h3><p class="muted">The average household wastes about a third of the food it buys.</p></div>
+          <div class="card"><div class="icon">😩</div><h3>8 p.m. decision fatigue</h3><p class="muted">Too tired to think, so you don't.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2>FridgeChef speaks <span class="gradient-text">fridge</span>.</h2>
+          <p class="muted">No checklists. No scrolling through 400 ingredients. Just type.</p>
+        </div>
+        <div class="cards-3">
+          <div class="card"><div class="step-num">1</div><h3>Type it messy.</h3><p class="muted">"some leftover chicken, half a bell pepper, tortillas" — however you'd say it.</p></div>
+          <div class="card"><div class="step-num">2</div><h3>We pick out the food.</h3><p class="muted">Our language engine highlights every ingredient, amount and note, like "leftover" or "about to go bad."</p></div>
+          <div class="card"><div class="step-num">3</div><h3>Cook tonight.</h3><p class="muted">See recipes ranked by how much you already have, plus what's missing.</p></div>
+        </div>
+        <div class="card" style="margin-top:1.5rem;text-align:center;font-size:1.15rem;line-height:2.2" id="howExample"></div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section id="features" class="alt reveal">
+      <div class="container">
+        <div class="section-head"><h2>What's in it for you?</h2></div>
+        <div class="cards-4">
+          <div class="card"><div class="icon">✅</div><h3>Cook with what you've got</h3><p class="muted">Recipes ranked by your ingredients, not a grocery list.</p></div>
+          <div class="card"><div class="icon">♻️</div><h3>Waste less</h3><p class="muted">Use up the leftovers before they go fuzzy.</p></div>
+          <div class="card"><div class="icon">💰</div><h3>Save money</h3><p class="muted">Every meal at home is a takeout order you didn't pay for.</p></div>
+          <div class="card"><div class="icon">⚡</div><h3>Zero setup</h3><p class="muted">No account, no download. Open it and type.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live demo -->
+    <section class="reveal">
+      <div class="container" style="max-width:760px">
+        <div class="section-head"><h2>Try it right here.</h2><p class="muted">Type your ingredients, FridgeChef highlights what it found and shows your top matches.</p></div>
+        <form class="card" action="app.html" method="get">
+          <label for="q" class="caption">Your fridge, in your words</label>
+          <textarea id="q" name="q" rows="3" style="width:100%;margin:.5rem 0 1rem;border:2px solid var(--line);border-radius:.8rem;padding:1rem;font:1rem var(--sans);background:var(--bg);color:var(--text)">half an onion, 3 eggs, leftover rice, a carrot</textarea>
+          <button class="btn btn-primary" type="submit">Show me recipes →</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Mid CTA -->
+    <div class="cta-band">
+      <div class="container">
+        <h3 style="font-size:2rem">Tonight's dinner is 10 seconds away.</h3>
+        <a class="btn btn-primary" href="app.html" style="background:#fff;color:#1F2A44">Find my dinner now →</a>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <section id="reviews" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2>Real people, real leftovers.</h2>
+          <p class="stars">★★★★★</p>
+          <p class="muted" style="font-size:.85rem">Example reviews written for this class project.</p>
+        </div>
+        <div class="cards-3">
+          <blockquote class="card quote">"I typed 'half an onion, eggs, leftover rice' and it gave me fried rice. My DoorDash bill went from $218 to $41."<footer>Maya · nursing student</footer></blockquote>
+          <blockquote class="card quote">"We use it every Sunday to clean out the fridge. Way less guilt."<footer>Jordan · roommate of 3</footer></blockquote>
+          <blockquote class="card quote">"It actually gets how I type. I don't have to pick from a giant list."<footer>Priya · works nights</footer></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="alt reveal">
+      <div class="container" style="max-width:760px">
+        <div class="section-head"><h2>Questions?</h2></div>
+        <details><summary>Is it really free?</summary><p>Yes. FridgeChef is free to use with no account and no credit card.</p></details>
+        <details><summary>Do I need to type ingredients a certain way?</summary><p>Nope. Type like you text: "some cheese, 2 tomatoes, leftover pasta." FridgeChef figures it out, even with typos.</p></details>
+        <details><summary>What if I'm missing an ingredient?</summary><p>Each recipe shows what you have and what you're missing, so you can swap or skip.</p></details>
+        <details><summary>Is my data private?</summary><p>Your text is processed right in your browser. Nothing is sent to a server.</p></details>
+        <details><summary>Does it work on my phone?</summary><p>Yes. It's built mobile-first, so it works great standing at the fridge.</p></details>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="center reveal">
+      <div class="container">
+        <h2>Stop staring. Start cooking.</h2>
+        <p class="muted">Your fridge is already full of dinner. Let's find it.</p>
+        <a class="btn btn-primary" href="app.html">Open FridgeChef →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="container">
+      <span>🧑‍🍳 FridgeChef · Cook what you've got.</span>
+      <span><a href="#how">How it works</a> · <a href="app.html">App</a> · <a href="#faq">FAQ</a></span>
+      <span>Built by Valerie Martinez for CAI2300C Intro to NLP · © 2026</span>
+    </div>
+  </footer>
+
+  <script src="js/nlp.js"></script>
+  <script>
+    // Hero: type an example, then show the real NLP tags for it
+    const example = "half an onion, 3 eggs, leftover rice";
+    const typed = document.getElementById("typed");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function showTags() {
+      const { entities } = FridgeNLP.extractEntities(example);
+      document.getElementById("heroTags").innerHTML = entities.map((e, i) =>
+        `<span class="ent ent-${e.label} pop" style="animation-delay:${i * 120}ms">${escapeHtml(e.text)}<small>${e.label}</small></span>`).join(" ");
+      setTimeout(() => document.getElementById("heroCard").style.opacity = 1, 700);
+    }
+    if (reduce) { typed.textContent = example; showTags(); }
+    else { let i = 0; const t = setInterval(() => { typed.textContent = example.slice(0, ++i); if (i >= example.length) { clearInterval(t); showTags(); } }, 55); }
+
+    // How-it-works example sentence, highlighted by the same NLP code the app uses
+    const how = "some leftover chicken, half a bell pepper, 2 tortillas";
+    document.getElementById("howExample").innerHTML = renderHighlights(how, FridgeNLP.extractEntities(how).entities);
+  </script>
+</body>
+</html>
